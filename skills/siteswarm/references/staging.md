@@ -2,6 +2,17 @@
 
 The authoring and preview workflow runs locally. Hosted upload needs a SiteSwarm account and authorization for the destination.
 
+## Plain HTML ZIP through MCP
+
+Use this workflow for a ready-to-serve static site. ZIP its deployable files with `index.html` at the root and include the CSS, JavaScript, and images the pages reference. SiteSwarm serves the files as uploaded at their original paths.
+
+1. Confirm the target account and theme. Use `create_theme` if the user wants a new theme.
+2. Check that the connected MCP server's `upload_theme_archive` accepts `archive_format: "plain_html"`. Upload the ZIP with that format and a caller-generated idempotency key. Poll `get_theme_upload` for the completed `theme_version_id`.
+3. For an existing site, call `assign_theme_version_to_staging` with the returned version. For a new site, pass the version as `staging_theme_version_id` to `create_site`.
+4. Open the site's staging URL and check its pages and assets. Follow the publishing and indexing guidance below when the user asks to publish.
+
+See the [public MCP upload example](https://app.siteswarm.co/docs/automation/mcp#upload-a-plain-html-site) for the request format.
+
 ## ZIP handoff
 
 From the skill directory, package the finished theme with Python 3.9 or newer:
